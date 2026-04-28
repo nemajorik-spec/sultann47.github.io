@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Султан — Таргетолог Facebook & Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #f0ece4; padding: 1rem; }
+.wrap { font-family: 'Montserrat', sans-serif; max-width: 700px; margin: 0 auto; color: #1a1a2e; }
+.hero { position: relative; border-radius: 20px; overflow: hidden; margin-bottom: 1.25rem; min-height: 440px; }
+.hero-img { width: 100%; height: 440px; object-fit: cover; object-position: center top; display: block; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,20,40,0.95) 0%, rgba(15,20,40,0.35) 55%, transparent 100%); }
+.hero-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; }
+.hero-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.hero-name { font-size: 40px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 6px; }
+.hero-desc { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 400; margin-bottom: 1rem; }
+.hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 500; padding: 5px 12px; border-radius: 20px; }
+.about { background: #f8f6f0; border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem; }
+.about-title { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #c4a882; margin-bottom: 0.75rem; }
+.about-text { font-size: 14px; color: #1a1a2e; line-height: 1.75; font-weight: 400; }
+.about-path { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.875rem; }
+.path-item { background: #fff; border: 0.5px solid #e8e4dc; border-radius: 20px; font-size: 11px; font-weight: 500; color: #1a1a2e; padding: 5px 12px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+.stat { background: #f8f6f0; border-radius: 14px; padding: 1rem; text-align: center; }
+.stat-num { font-size: 22px; font-weight: 800; color: #1a1a2e; display: block; margin-bottom: 3px; }
+.stat-label { font-size: 10px; color: #888; line-height: 1.4; font-weight: 500; }
+.section { background: #fff; border: 0.5px solid #e8e4dc; border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem; }
+.section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #c4a882; margin-bottom: 1rem; }
+.cases { display: flex; flex-direction: column; gap: 10px; }
+.case { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5e 100%); border-radius: 12px; padding: 1.25rem; text-decoration: none; display: block; transition: opacity 0.2s; }
+.case:hover { opacity: 0.88; }
+.case-icon { font-size: 16px; margin-bottom: 6px; display: block; }
+.case-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75); margin-bottom: 0.75rem; }
+.case-nums { display: flex; gap: 1.5rem; }
+.case-val { font-size: 22px; font-weight: 800; color: #fff; display: block; line-height: 1; }
+.case-lbl { font-size: 10px; color: rgba(255,255,255,0.45); font-weight: 500; }
+.case-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.875rem; }
+.case-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); font-size: 10px; padding: 3px 10px; border-radius: 20px; }
+.case-link { background: rgba(255,255,255,0.15); color: #fff; font-size: 10px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.packages { display: flex; flex-direction: column; gap: 10px; }
+.pkg { border-radius: 14px; padding: 1.25rem; }
+.pkg-premium { background: linear-gradient(135deg, #1a1a2e, #2d2d5e); }
+.pkg-standard { background: linear-gradient(135deg, #1a472a, #2d6a4f); }
+.pkg-test { background: linear-gradient(135deg, #7b2d00, #c1440e); }
+.pkg-start { background: linear-gradient(135deg, #3d1a6e, #6a2fa0); }
+.pkg-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+.pkg-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+.pkg-name { font-size: 16px; font-weight: 800; color: #fff; }
+.pkg-crown { background: #c4a882; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 20px; margin-bottom: 4px; display: inline-block; }
+.pkg-price { text-align: right; }
+.pkg-price-val { font-size: 26px; font-weight: 800; color: #fff; display: block; line-height: 1; }
+.pkg-price-period { font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.5); }
+.pkg-items { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+.pkg-item { font-size: 12px; color: rgba(255,255,255,0.8); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.pkg-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.4); flex-shrink: 0; margin-top: 5px; }
+.pkg-warning { font-size: 11px; color: rgba(255,255,255,0.5); font-style: italic; margin-bottom: 1rem; padding: 8px 10px; background: rgba(0,0,0,0.2); border-radius: 8px; }
+.pkg-btn { display: block; text-align: center; padding: 0.75rem; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; font-family: 'Montserrat', sans-serif; background: rgba(255,255,255,0.15); color: #fff; border: 0.5px solid rgba(255,255,255,0.25); transition: background 0.2s; }
+.pkg-btn:hover { background: rgba(255,255,255,0.25); }
+.contacts { display: flex; flex-direction: column; gap: 8px; }
+.contact-btn { display: flex; align-items: center; gap: 12px; padding: 0.875rem 1rem; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 600; width: 100%; font-family: 'Montserrat', sans-serif; }
+.contact-btn.tg { background: #0088cc; color: #fff; }
+.contact-btn.wa { background: #25d366; color: #fff; }
+.contact-btn.ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; }
+.contact-icon { width: 30px; height: 30px; background: rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.contact-sub { font-size: 10px; font-weight: 400; opacity: 0.75; display: block; }
+.cta { background: linear-gradient(135deg, #1a1a2e, #2d2d5e); border-radius: 16px; padding: 2rem; text-align: center; margin-top: 0.25rem; }
+.cta-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.cta-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 1.25rem; }
+.cta-btn { display: inline-block; background: #fff; color: #1a1a2e; font-size: 13px; font-weight: 700; padding: 0.75rem 2rem; border-radius: 30px; text-decoration: none; font-family: 'Montserrat', sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img src="https://i.ibb.co/BKwkS4zw/image.jpg" class="hero-img" alt="Султан" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Таргетолог · Facebook & Instagram · с 2021 года</p>
+      <p class="hero-name">Султан</p>
+      <p class="hero-desc">Нукус · Ташкент · Дубай · Узбекистан</p>
+      <div class="hero-badges">
+        <span class="badge">С 2021 года</span>
+        <span class="badge">Реальные кейсы</span>
+        <span class="badge">Открыт к проектам</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about">
+    <p class="about-title">О себе</p>
+    <p class="about-text">Меня зовут Султан. В маркетинге с 2021 года — начинал как видеограф, затем перешёл в SMM, а сейчас специализируюсь на таргетированной рекламе в Facebook и Instagram.<br><br>Жил и работал в Дубае — там развивал маркетинг и работал с международными проектами. Сейчас работаю с проектами из Дубая, Ташкента, Нукуса и других городов.<br><br>Моя цель — дать максимальный результат каждому клиенту. Не просто запустить рекламу, а выстроить систему которая реально приносит деньги.</p>
+    <div class="about-path">
+      <span class="path-item">🎥 Видеограф</span>
+      <span class="path-item">📱 SMM</span>
+      <span class="path-item">🎯 Таргет</span>
+      <span class="path-item">🇦🇪 Дубай</span>
+      <span class="path-item">с 2021 года</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">3x</span>
+      <span class="stat-label">рост учеников за месяц</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1760</span>
+      <span class="stat-label">заявок за 2 месяца</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">$1.25</span>
+      <span class="stat-label">цена звонка Dulux</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Кейсы — нажми чтобы читать подробнее</p>
+    <div class="cases">
+      <a class="case" href="https://t.me/sultantarg/20" target="_blank">
+        <span class="case-icon">🏫</span>
+        <p class="case-title">Учебный центр — набор учеников</p>
+        <div class="case-nums">
+          <div><span class="case-val">35→105</span><span class="case-lbl">учеников</span></div>
+          <div><span class="case-val">$200</span><span class="case-lbl">бюджет</span></div>
+          <div><span class="case-val">1 мес</span><span class="case-lbl">срок</span></div>
+        </div>
+        <div class="case-footer">
+          <span class="case-tag">📍 Нукус, Каракалпакстан</span>
+          <span class="case-link">Читать подробнее →</span>
+        </div>
+      </a>
+      <a class="case" href="https://t.me/sultantarg/21" target="_blank">
+        <span class="case-icon">💆‍♀️</span>
+        <p class="case-title">Косметолог — броулифтинг</p>
+        <div class="case-nums">
+          <div><span class="case-val">1760</span><span class="case-lbl">заявок</span></div>
+          <div><span class="case-val">x3</span><span class="case-lbl">окупаемость</span></div>
+          <div><span class="case-val">2 мес</span><span class="case-lbl">срок</span></div>
+        </div>
+        <div class="case-footer">
+          <span class="case-tag">📍 Ташкент</span>
+          <span class="case-link">Читать подробнее →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Пакеты услуг</p>
+    <div class="packages">
+
+      <div class="pkg pkg-premium">
+        <div class="pkg-top">
+          <div>
+            <span class="pkg-crown">Топ выбор</span>
+            <p class="pkg-name">Премиум</p>
+          </div>
+          <div class="pkg-price">
+            <span class="pkg-price-val">$800</span>
+            <span class="pkg-price-period">в месяц</span>
+          </div>
+        </div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-dot"></span>Всё из пакета Стандарт</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Создание сайта / лендинга</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Создание креативов для рекламы</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Настройка автоответов в Instagram</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Решение проблем с блокировками</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Консультации без ограничений</div>
+        </div>
+        <a class="pkg-btn" href="https://t.me/sultann47" target="_blank">Обсудить проект →</a>
+      </div>
+
+      <div class="pkg pkg-standard">
+        <div class="pkg-top">
+          <div>
+            <p class="pkg-label">Полное ведение</p>
+            <p class="pkg-name">Стандарт</p>
+          </div>
+          <div class="pkg-price">
+            <span class="pkg-price-val">$400</span>
+            <span class="pkg-price-period">в месяц</span>
+          </div>
+        </div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-dot"></span>Создание FB страницы и рекламного аккаунта</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Анализ целевой аудитории и конкурентов</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Стратегия и запуск рекламы</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Еженедельная прозрачная отчётность</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Масштабирование успешных кампаний</div>
+        </div>
+        <a class="pkg-btn" href="https://t.me/sultann47" target="_blank">Обсудить проект →</a>
+      </div>
+
+      <div class="pkg pkg-test">
+        <div class="pkg-top">
+          <div>
+            <p class="pkg-label">Проверка гипотез</p>
+            <p class="pkg-name">Тест</p>
+          </div>
+          <div class="pkg-price">
+            <span class="pkg-price-val">$200</span>
+            <span class="pkg-price-period">14 дней</span>
+          </div>
+        </div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-dot"></span>Индивидуальные условия под ваш бизнес</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Проверка гипотез и связок</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Тестирование аудиторий и офферов</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Результат за 2 недели</div>
+        </div>
+        <a class="pkg-btn" href="https://t.me/sultann47" target="_blank">Обсудить проект →</a>
+      </div>
+
+      <div class="pkg pkg-start">
+        <div class="pkg-top">
+          <div>
+            <p class="pkg-label">Разовая услуга</p>
+            <p class="pkg-name">Старт</p>
+          </div>
+          <div class="pkg-price">
+            <span class="pkg-price-val">$100</span>
+            <span class="pkg-price-period">разово</span>
+          </div>
+        </div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-dot"></span>Создание FB страницы и рекламного аккаунта</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Настройка и запуск рекламы один раз</div>
+          <div class="pkg-item"><span class="pkg-dot"></span>Готовые креативы предоставляет клиент</div>
+        </div>
+        <p class="pkg-warning">⚠️ Только разовый запуск — дальнейшее ведение, оптимизация и контроль рекламы не входят в пакет</p>
+        <a class="pkg-btn" href="https://t.me/sultann47" target="_blank">Обсудить проект →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Связаться</p>
+    <div class="contacts">
+      <a class="contact-btn tg" href="https://t.me/sultann47" target="_blank">
+        <div class="contact-icon">✈</div>
+        <div>@sultann47<span class="contact-sub">Telegram</span></div>
+      </a>
+      <a class="contact-btn wa" href="https://wa.me/998913074700" target="_blank">
+        <div class="contact-icon">💬</div>
+        <div>+998 91 307 47 00<span class="contact-sub">WhatsApp</span></div>
+      </a>
+      <a class="contact-btn ig" href="https://instagram.com/sultann.ads" target="_blank">
+        <div class="contact-icon">📷</div>
+        <div>@sultann.ads<span class="contact-sub">Instagram</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p class="cta-title">Готов обсудить ваш проект</p>
+    <p class="cta-sub">Бесплатная консультация — пишите в Telegram</p>
+    <a class="cta-btn" href="https://t.me/sultann47" target="_blank">Написать в Telegram</a>
+  </div>
+
+</div>
+</body>
+</html>
